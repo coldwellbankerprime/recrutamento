@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coldwell Banker Prime | Recrutamento Elite</title>
+    <meta name="description" content="Torne-se um consultor imobiliário na Coldwell Banker. A marca líder em imóveis de luxo mundial.">
+    <meta name="referrer" content="no-referrer">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cbblue: '#012169',
+                        blanc: '#FFFFFF',
+                        fog: '#F5F5F5',
+                        noir: '#000000',
+                        ebony: '#1A1A1A',
+                        pewter: '#8A8D8F',
+                        camel: '#C19A6B',
+                        mist: '#E6E9ED',
+                        slate: '#708090',
+                    },
+                    fontFamily: {
+                        bauziet: ['Bauziet', 'Outfit', 'sans-serif'],
+                        garamond: ['"EB Garamond"', 'serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                        geometos: ['Geometos', 'Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Bauziet';
+            src: url('/fonts/Bauziet-Regular.woff2') format('woff2'),
+                 url('/fonts/Bauziet-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Bauziet';
+            src: url('/fonts/Bauziet-Bold.woff2') format('woff2'),
+                 url('/fonts/Bauziet-Bold.woff') format('woff');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Geometos';
+            src: url('/fonts/Geometos-Bold.woff2') format('woff2'),
+                 url('/fonts/Geometos-Bold.woff') format('woff');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-roboto {
+            font-weight: 300;
+        }
+
+        body {
+            background-color: #FFFFFF; /* blanc */
+            color: #1A1A1A; /* ebony */
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: #012169;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #001540;
+        }
+
+        .btn-outline {
+            border: 1px solid #012169;
+            color: #012169;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #012169;
+            color: #FFFFFF;
+        }
+
+        .text-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .text-reveal-inner {
+            transform: translateY(100%);
+            opacity: 0;
+            display: inline-block;
+        }
+
+        /* Parallax wrapper */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Custom Video Controls Styling */
+        video::-webkit-media-controls-panel {
+            background-image: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        }
+
+        /* Slideshow Animation */
+        .slideshow-container { position: relative; width: 100%; height: 600px; overflow: hidden; border-radius: 4px; }
+        .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: fadeSlide 20s infinite; }
+        .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: 5s; }
+        .slide:nth-child(3) { animation-delay: 10s; }
+        .slide:nth-child(4) { animation-delay: 15s; }
+        @keyframes fadeSlide {
+            0%, 20% { opacity: 1; transform: scale(1); }
+            25%, 95% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="font-bauziet antialiased selection:bg-cbblue selection:text-blanc">
+
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center bg-blanc/90 backdrop-blur-md border-b border-mist">
+        <div class="flex items-center gap-3">
+            <!-- Logo Coldwell Banker Prime -->
+            <img src="https://darkgray-lapwing-546969.hostingersite.com/lp/CB_PRIME_HZ_FRAMED.png" alt="Coldwell Banker Prime" class="h-10 md:h-12 w-auto object-contain" referrerpolicy="no-referrer">
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm font-bauziet font-medium tracking-wide items-center text-cbblue">
+            <a href="#legacy" class="hover:text-camel transition-colors">A Herança</a>
+            <a href="#ecosystem" class="hover:text-camel transition-colors">Vantagens</a>
+            <a href="#profile" class="hover:text-camel transition-colors">O Perfil</a>
+            <a href="#success-stories" class="hover:text-camel transition-colors">Casos de Sucesso</a>
+            <a href="#hero-form" class="btn-primary px-6 py-2 rounded-sm">Candidatar-se</a>
+        </nav>
+        <button class="md:hidden text-cbblue">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <!-- Hero Section with Form -->
+    <section id="legacy" class="relative min-h-screen flex items-center justify-center pt-24 pb-12 parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073&auto=format&fit=crop');">
+        <!-- Dark Overlay for readability -->
+        <div class="absolute inset-0 bg-cbblue/70 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-ebony/90 via-ebony/50 to-transparent"></div>
+        
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Hero Text -->
+            <div class="w-full py-10">
+                <h1 class="font-bauziet text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 text-blanc text-reveal">
+                    <span class="text-reveal-inner">A Legacy of</span><br>
+                    <span class="text-reveal-inner text-camel">Never Standing Still.</span>
+                </h1>
+                <p class="font-roboto text-lg md:text-xl text-fog max-w-xl mb-10 text-reveal">
+                    <span class="text-reveal-inner">Junte-se à rede que inventou o setor imobiliário moderno em 1906. Onde o prestígio encontra a performance, e a excelência é a nossa reputação.</span>
+                </p>
+                <div class="text-reveal hidden lg:block">
+                    <span class="text-reveal-inner">
+                        <div class="flex items-center gap-4 text-blanc/80 font-bauziet text-sm tracking-widest uppercase">
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-camel"></i>
+                            Preencha o formulário ao lado
+                        </div>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Hero Form Embed -->
+            <div id="hero-form" class="w-full gs-reveal">
+                <div class="bg-blanc/95 backdrop-blur-md p-5 md:p-6 rounded-sm shadow-2xl border-t-4 border-camel">
+                    <div class="text-center mb-4">
+                        <h3 class="font-bauziet text-xl md:text-2xl font-bold text-cbblue mb-1">The Selection</h3>
+                        <p class="font-roboto text-slate text-xs md:text-sm">Inicie a sua candidatura confidencial.</p>
+                    </div>
+                    
+                    <!-- Mailchimp Form Embed -->
+                    <div id="mc_embed_shell" class="w-full text-left">
+                        <link href="//cdn-images.mailchimp.com/embedcode/classic-061523.css" rel="stylesheet" type="text/css">
+                        <style type="text/css">
+                            #mc_embed_signup{background:transparent; clear:left; font-family: 'Roboto', sans-serif; width: 100%;}
+                            #mc_embed_signup h2 { display: none; }
+                            #mc_embed_signup .indicates-required { display: none; }
+                            #mc_embed_signup .mc-field-group { padding-bottom: 8px; min-height: 0; }
+                            #mc_embed_signup .mc-field-group label { color: #1A1A1A; font-weight: 500; font-size: 12px; margin-bottom: 2px; display: block; }
+                            #mc_embed_signup .mc-field-group input, #mc_embed_signup .mc-field-group select { border: 1px solid #E6E9ED; border-radius: 2px; padding: 6px 10px; width: 100%; transition: all 0.3s ease; background-color: #fff; font-size: 13px; height: 32px; }
+                            #mc_embed_signup .mc-field-group input:focus, #mc_embed_signup .mc-field-group select:focus { border-color: #C19A6B; outline: none; box-shadow: 0 0 0 1px #C19A6B; }
+                            #mc_embed_signup .input-group { padding-bottom: 8px; }
+                            #mc_embed_signup .input-group strong { display: block; color: #1A1A1A; font-weight: 500; font-size: 12px; margin-bottom: 2px; }
+                            #mc_embed_signup .input-group ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 15px; }
+                            #mc_embed_signup .input-group ul li { display: flex; align-items: center; gap: 5px; }
+                            #mc_embed_signup .input-group input[type="radio"] { width: auto; margin: 0; }
+                            #mc_embed_signup .input-group label { font-size: 12px; font-weight: 400; margin: 0; }
+                            #mc_embed_signup .content__gdpr { margin-bottom: 5px; }
+                            #mc_embed_signup .content__gdpr p { font-size: 11px; color: #708090; margin-bottom: 5px; line-height: 1.2; }
+                            #mc_embed_signup .content__gdprLegal p { font-size: 10px; color: #8A8D8F; line-height: 1.2; margin-top: 5px; }
+                            #mc_embed_signup .mc_fieldset { border: none; padding: 0; margin-bottom: 0; }
+                            #mc_embed_signup .checkbox.subfield { display: flex; align-items: center; gap: 8px; }
+                            #mc_embed_signup .checkbox.subfield input[type="checkbox"] { width: auto; margin: 0; }
+                            #mc_embed_signup .button { background-color: #012169; color: #FFFFFF; border: none; border-radius: 2px; padding: 10px 24px; font-family: 'Bauziet', 'Outfit', sans-serif; font-weight: 600; font-size: 15px; width: 100%; cursor: pointer; transition: background-color 0.3s ease; height: auto; margin-top: 5px; }
+                            #mc_embed_signup .button:hover { background-color: #001540; }
+                            #mc_embed_signup .asterisk { color: #C19A6B; }
+                            .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+                            .form-col-span-2 { grid-column: span 2; }
+                            @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .form-col-span-2 { grid-column: span 1; } }
+                        </style>
+                        <div id="mc_embed_signup">
+                            <form action="https://coldwellbanker.us17.list-manage.com/subscribe/post?u=3383dcc7a32b59cec7f100aaf&amp;id=b958ae3cb8&amp;v_id=104&amp;f_id=00ac78e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_self" novalidate="">
+                                <div id="mc_embed_signup_scroll">
+                                    <div class="form-grid">
+                                        <div class="mc-field-group"><label for="mce-FNAME">Nome <span class="asterisk">*</span></label><input type="text" name="FNAME" class="required text" id="mce-FNAME" value="" required=""></div>
+                                        <div class="mc-field-group"><label for="mce-EMAIL">Endereço de e-mail <span class="asterisk">*</span></label><input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required="" value=""></div>
+                                        <div class="mc-field-group"><label for="mce-PHONE">Telefone <span class="asterisk">*</span></label><input type="text" name="PHONE" class="REQ_CSS" id="mce-PHONE" value=""></div>
+                                        <div class="mc-field-group"><label for="mce-CONCELHO">Concelho </label><input type="text" name="CONCELHO" class=" text" id="mce-CONCELHO" value=""></div>
+                                        <div class="mc-field-group"><label for="mce-EXPIMOB">Experiência Imobiliária </label><select name="EXPIMOB" class="" id="mce-EXPIMOB"><option value=""></option><option value="Não tenho experiência">Não tenho experiência</option><option value="0-2 anos">0-2 anos</option><option value="3-5 anos">3-5 anos</option><option value="+5 anos">+5 anos</option></select></div>
+                                        <div class="mc-field-group input-group"><strong>Atualmente está a trabalhar numa imobiliária? </strong><ul><li><input type="radio" name="TRABIMOB" id="mce-TRABIMOB0" value="Sim"><label for="mce-TRABIMOB0">Sim</label></li><li><input type="radio" name="TRABIMOB" id="mce-TRABIMOB1" value="Não"><label for="mce-TRABIMOB1">Não</label></li></ul></div>
+                                        <div class="mc-field-group form-col-span-2"><label for="mce-LKDNPERFIL">Linkedin Profile </label><input type="text" name="LKDNPERFIL" class=" text" id="mce-LKDNPERFIL" value=""></div>
+                                        <div class="mc-field-group form-col-span-2"><label for="mce-MOTIVACAO">O que procura na próxima fase da sua carreira? </label><input type="text" name="MOTIVACAO" class=" text" id="mce-MOTIVACAO" value=""></div>
+                                    </div>
+                                    <div class="mc-field-group input-group" style="display:none;"><strong>Email Format </strong><ul><li><input type="radio" name="EMAILTYPE" id="mce-EMAILTYPE0" value="html" checked><label for="mce-EMAILTYPE0">html</label></li><li><input type="radio" name="EMAILTYPE" id="mce-EMAILTYPE1" value="text"><label for="mce-EMAILTYPE1">text</label></li></ul></div>
+                                    <div id="mergeRow-gdpr" class="mergeRow gdpr-mergeRow content__gdprBlock mc-field-group">
+                                        <div class="content__gdpr">
+                                            <fieldset class="mc_fieldset gdprRequired mc-field-group" name="interestgroup_field">
+                                                <label class="checkbox subfield" for="gdpr_91592"><input type="checkbox" id="gdpr_91592" name="gdpr[91592]" class="gdpr" value="Y"><span style="font-size: 11px; font-weight: 500;">Aceito as Políticas RGPD e Preferências de Marketing</span></label>
+                                            </fieldset>
+                                        </div>
+                                        <div class="content__gdprLegal">
+                                            <p>We use Mailchimp as our marketing platform. By clicking below to subscribe, you acknowledge that your information will be transferred to Mailchimp for processing. <a href="https://mailchimp.com/legal/terms" target="_blank" class="text-camel underline">Learn more</a>.</p>
+                                        </div>
+                                    </div>
+                                    <div id="mce-responses" class="clear">
+                                        <div class="response" id="mce-error-response" style="display: none;"></div>
+                                        <div class="response" id="mce-success-response" style="display: none;"></div>
+                                    </div>
+                                    <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_3383dcc7a32b59cec7f100aaf_b958ae3cb8" tabindex="-1" value=""></div>
+                                    <div class="clear"><input type="submit" name="subscribe" id="mc-embedded-subscribe" class="button" value="Submeter Candidatura"></div>
+                                </div>
+                            </form>
+                        </div>
+                        <script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+                        <script type="text/javascript">(function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text';fnames[4]='PHONE';ftypes[4]='phone';fnames[2]='EXPIMOB';ftypes[2]='dropdown';fnames[3]='CONCELHO';ftypes[3]='text';fnames[5]='TRABIMOB';ftypes[5]='radio';fnames[6]='LKDNPERFIL';ftypes[6]='text';fnames[7]='MOTIVACAO';ftypes[7]='text';}(jQuery));var $mcj = jQuery.noConflict(true);</script>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 118 Anos de Excelência -->
+    <section class="py-24 bg-cbblue text-blanc relative z-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="font-bauziet text-3xl md:text-5xl font-bold mb-4 gs-reveal">Excellence is Our Reputation</h2>
+                <p class="font-roboto text-mist max-w-2xl mx-auto gs-reveal">A confiança e o reconhecimento da marca Coldwell Banker® posicionam-no de forma única para se conectar com os compradores e vendedores de hoje.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="gs-reveal">
+                    <div class="text-5xl md:text-7xl font-garamond text-camel mb-2"><span class="counter" data-target="40">0</span>+</div>
+                    <div class="font-geometos text-xs tracking-widest uppercase text-mist">Países de Presença Global</div>
+                </div>
+                <div class="gs-reveal">
+                    <div class="text-5xl md:text-7xl font-garamond text-camel mb-2">$<span class="counter" data-target="295">0</span>B</div>
+                    <div class="font-geometos text-xs tracking-widest uppercase text-mist">Volume de Vendas Anual</div>
+                </div>
+                <div class="gs-reveal">
+                    <div class="text-5xl md:text-7xl font-garamond text-camel mb-2"><span class="counter" data-target="100000">0</span>+</div>
+                    <div class="font-geometos text-xs tracking-widest uppercase text-mist">Consultores de Elite</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Perfil do Consultor Prime -->
+    <section id="profile" class="py-24 bg-blanc">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2 gs-reveal">
+                <div class="slideshow-container shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" class="slide" alt="Consultora Prime" referrerpolicy="no-referrer">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" class="slide" alt="Consultor Prime" referrerpolicy="no-referrer">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" class="slide" alt="Consultor Jovem" referrerpolicy="no-referrer">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1974&auto=format&fit=crop" class="slide" alt="Consultora Senior" referrerpolicy="no-referrer">
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <h2 class="font-bauziet text-4xl md:text-5xl font-bold text-cbblue mb-10 gs-reveal">O Perfil do Consultor Prime</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6 gs-reveal">
+                        <div class="mt-1">
+                            <i data-lucide="target" class="w-6 h-6 text-camel"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bauziet text-xl font-bold text-ebony mb-2">Ambição Desmedida</h4>
+                            <p class="font-roboto text-slate text-sm">Profissionais que não se contentam com a média. Que buscam dominar o seu mercado local com autoridade e sofisticação.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6 gs-reveal">
+                        <div class="mt-1">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-camel"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bauziet text-xl font-bold text-ebony mb-2">Ética Inabalável</h4>
+                            <p class="font-roboto text-slate text-sm">A confiança é a nossa moeda mais valiosa. Buscamos integridade absoluta em cada transação e relacionamento.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6 gs-reveal">
+                        <div class="mt-1">
+                            <i data-lucide="lightbulb" class="w-6 h-6 text-camel"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bauziet text-xl font-bold text-ebony mb-2">Visão Empreendedora</h4>
+                            <p class="font-roboto text-slate text-sm">Tratamos a sua carreira como um negócio de alto rendimento. Procuramos parceiros de negócios, não apenas agentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vantagens / Porquê Nós -->
+    <section id="ecosystem" class="py-24 bg-fog relative border-t border-mist">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 gs-reveal">
+                <img src="https://darkgray-lapwing-546969.hostingersite.com/lp/CB_PRIME_HZ_FRAMED.png" alt="Coldwell Banker Prime" class="h-12 md:h-16 w-auto object-contain mx-auto mb-6" referrerpolicy="no-referrer">
+                <h2 class="font-bauziet text-3xl md:text-4xl font-bold text-cbblue mb-6">A Brand Built to Deliver Excellence</h2>
+                <p class="font-roboto text-slate text-lg max-w-3xl mx-auto leading-relaxed">
+                    Faça parte da mais antiga e bem estabelecida rede imobiliária do mundo com um alcance global de 45 países e mais de 100.000 consultores. Desenvolver uma carreira como Consultor Coldwell Banker Portugal é apostar numa rede de sucesso com um plano de carreira pensado para si.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-blanc rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-mist flex flex-col gs-reveal">
+                    <div class="p-8 flex-grow flex flex-col">
+                        <span class="inline-block px-3 py-1 bg-fog text-cbblue font-bauziet text-xs font-bold rounded-full mb-6 self-start">Evolução</span>
+                        <h3 class="font-bauziet text-2xl font-bold text-ebony mb-4">Acompanhamento e Evolução</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed mb-8">Trabalhe num ambiente dinâmico e colaborativo, com o suporte de uma equipa experiente e uma rede global.</p>
+                    </div>
+                    <div class="h-48 relative w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cbblue/80 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1771&auto=format&fit=crop" alt="Acompanhamento" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-blanc rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-mist flex flex-col gs-reveal delay-100">
+                    <div class="p-8 flex-grow flex flex-col">
+                        <span class="inline-block px-3 py-1 bg-fog text-cbblue font-bauziet text-xs font-bold rounded-full mb-6 self-start">Capacitação</span>
+                        <h3 class="font-bauziet text-2xl font-bold text-ebony mb-4">Formação e Tecnologia</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed mb-8">Acesso a programas de formação com metodologias comprovadas e tecnologia de ponta para o seu crescimento.</p>
+                    </div>
+                    <div class="h-48 relative w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cbblue/80 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1770&auto=format&fit=crop" alt="Formação" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-blanc rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-mist flex flex-col gs-reveal delay-200">
+                    <div class="p-8 flex-grow flex flex-col">
+                        <span class="inline-block px-3 py-1 bg-fog text-cbblue font-bauziet text-xs font-bold rounded-full mb-6 self-start">Autonomia</span>
+                        <h3 class="font-bauziet text-2xl font-bold text-ebony mb-4">Independência e Flexibilidade</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed mb-8">Liberdade para gerir o seu tempo e construir a sua carreira, com o suporte de ferramentas exclusivas.</p>
+                    </div>
+                    <div class="h-48 relative w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cbblue/80 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1770&auto=format&fit=crop" alt="Independência" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-blanc rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-mist flex flex-col gs-reveal delay-300">
+                    <div class="p-8 flex-grow flex flex-col">
+                        <span class="inline-block px-3 py-1 bg-fog text-cbblue font-bauziet text-xs font-bold rounded-full mb-6 self-start">Prestígio</span>
+                        <h3 class="font-bauziet text-2xl font-bold text-ebony mb-4">Cultura de Excelência</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed mb-8">Faça parte de uma marca imobiliária de renome mundial, reconhecida por sua excelência e inovação.</p>
+                    </div>
+                    <div class="h-48 relative w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cbblue/80 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1770&auto=format&fit=crop" alt="Cultura" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Sucesso -->
+    <section id="success-stories" class="py-24 bg-blanc border-t border-mist">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 max-w-4xl mx-auto gs-reveal">
+                <h2 class="font-bauziet text-3xl md:text-4xl lg:text-5xl font-bold text-cbblue mb-6">Casos de sucesso de Consultores Coldwell Banker Portugal</h2>
+                <p class="font-roboto text-slate text-lg leading-relaxed">
+                    Em todas as facetas do nosso sector, a Coldwell Banker Portugal define o padrão de inovação, experiência e apoio. Como Consultor da Coldwell Banker Portugal terá acesso a tecnologia de ponta, à força de uma rede global e a uma cultura de excelência que o capacita para alcançar todo o seu potencial – vantagens que o vão ajudar a conhecer o mercado como ninguém e a destacar-se no setor imobiliário.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- Card 1 -->
+                <div class="bg-blanc rounded-sm shadow-sm border border-mist overflow-hidden gs-reveal hover:shadow-md transition-shadow">
+                    <div class="aspect-video bg-ebony relative">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://consultorimobiliario.coldwellbanker.pt/hubfs/Teresa_Richter_Historias_Sucesso.mp4" type="video/mp4">
+                            O seu browser não suporta a tag de vídeo.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bauziet text-lg font-bold text-ebony mb-3">Teresa Ritcher, 54 anos</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed">"O objetivo mais importante que atingi foi a liberdade"</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-blanc rounded-sm shadow-sm border border-mist overflow-hidden gs-reveal hover:shadow-md transition-shadow delay-100">
+                    <div class="aspect-video bg-ebony relative">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://consultorimobiliario.coldwellbanker.pt/hubfs/Sofia_Vilela_Historias_Sucesso.mp4" type="video/mp4">
+                            O seu browser não suporta a tag de vídeo.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bauziet text-lg font-bold text-ebony mb-3">Sofia Vilela, 42 anos</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed">"O meu negócio cresce e avança com o suporte de uma marca e de uma agência. Eu vou com toda uma marca por trás."</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-blanc rounded-sm shadow-sm border border-mist overflow-hidden gs-reveal hover:shadow-md transition-shadow delay-200">
+                    <div class="aspect-video bg-ebony relative">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://consultorimobiliario.coldwellbanker.pt/hubfs/Manuel_Ventura_Historias_Sucesso.mp4" type="video/mp4">
+                            O seu browser não suporta a tag de vídeo.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bauziet text-lg font-bold text-ebony mb-3">Manuel Ventura, 35 anos</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed">"Eu sou o meu próprio chefe. Para além do imobiliário, tenho outra empresa e adoro viajar. Faço o meu horário e arranjo o equilíbrio."</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-blanc rounded-sm shadow-sm border border-mist overflow-hidden gs-reveal hover:shadow-md transition-shadow delay-300">
+                    <div class="aspect-video bg-ebony relative">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://consultorimobiliario.coldwellbanker.pt/hubfs/Ovidio_Rodrigues_Historias_Sucesso.mp4" type="video/mp4">
+                            O seu browser não suporta a tag de vídeo.
+                        </video>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bauziet text-lg font-bold text-ebony mb-3">Ovídio Rodrigues, 43 anos</h3>
+                        <p class="font-roboto text-slate text-sm leading-relaxed">"Saí de uma marca onde estive 10 anos. Senti um enorme apoio por parte da gerência."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Braga Section -->
+    <section id="braga" class="relative py-32 overflow-hidden flex items-center" style="min-height: 80vh;">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://www.benoitproperties.com/wp-content/uploads/2023/11/braga-footer.png'); opacity: 0.3;"></div>
+        <div class="absolute inset-0 bg-cbblue/70 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-noir/90 via-transparent to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 gs-reveal">
+                    <span class="font-geometos text-camel text-xs md:text-sm tracking-[0.3em] uppercase mb-4 block">Expansão Estratégica</span>
+                    <h2 class="font-garamond text-5xl md:text-6xl lg:text-7xl text-blanc mb-6 font-light leading-tight">
+                        Oportunidades em <br><span class="font-bold italic">Braga</span>
+                    </h2>
+                    <p class="font-roboto text-mist text-base md:text-lg mb-8 leading-relaxed font-light max-w-lg">
+                        Uma cidade em expansão, um mercado de luxo em ascensão. Com uma qualidade de vida ímpar e inovação tecnológica, a procura por propriedades premium na região do Minho nunca foi tão alta.
+                    </p>
+                    <a href="#hero-form" class="inline-flex items-center gap-3 text-camel font-bauziet font-bold uppercase tracking-widest text-sm hover:text-blanc transition-colors group">
+                        Candidatar-me agora
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <div class="w-full lg:w-1/2 gs-reveal">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="backdrop-blur-md bg-blanc/10 border border-blanc/20 p-6 rounded-xl hover:bg-blanc/20 transition-all duration-500 hover:-translate-y-2 group">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-camel mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bauziet text-blanc text-lg mb-2">Mercado em Valorização</h4>
+                            <p class="font-roboto text-mist text-xs leading-relaxed">Um dos polos mais dinâmicos para investimento na Europa.</p>
+                        </div>
+                        <div class="backdrop-blur-md bg-blanc/10 border border-blanc/20 p-6 rounded-xl hover:bg-blanc/20 transition-all duration-500 hover:-translate-y-2 group sm:translate-y-8">
+                            <i data-lucide="map-pin" class="w-8 h-8 text-camel mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bauziet text-blanc text-lg mb-2">Segmento Prime</h4>
+                            <p class="font-roboto text-mist text-xs leading-relaxed">Foco exclusivo no mercado de luxo e propriedades premium.</p>
+                        </div>
+                        <div class="backdrop-blur-md bg-blanc/10 border border-blanc/20 p-6 rounded-xl hover:bg-blanc/20 transition-all duration-500 hover:-translate-y-2 group">
+                            <i data-lucide="building" class="w-8 h-8 text-camel mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bauziet text-blanc text-lg mb-2">Agência de Excelência</h4>
+                            <p class="font-roboto text-mist text-xs leading-relaxed">Posicionamento na vanguarda do crescimento no coração de Braga.</p>
+                        </div>
+                        <div class="backdrop-blur-md bg-blanc/10 border border-blanc/20 p-6 rounded-xl hover:bg-blanc/20 transition-all duration-500 hover:-translate-y-2 group sm:translate-y-8">
+                            <i data-lucide="globe" class="w-8 h-8 text-camel mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bauziet text-blanc text-lg mb-2">Rede Global</h4>
+                            <p class="font-roboto text-mist text-xs leading-relaxed">Conexão direta com investidores e compradores internacionais.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-blanc relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="text-center gs-reveal">
+                <h3 class="font-bauziet text-2xl md:text-3xl font-bold text-ebony mb-8">Quer fazer uma carreira connosco?</h3>
+                <a href="#hero-form" class="inline-block btn-primary font-bauziet font-medium px-10 py-4 rounded-sm">
+                    Candidatar-me agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-noir py-12 border-t border-ebony">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <!-- Logo Coldwell Banker Prime White -->
+                <div class="w-[250px] h-[40px] flex items-center justify-start">
+                    <img src="https://darkgray-lapwing-546969.hostingersite.com/lp/CB_%20PRIME_%20HZ_FRAMED_WHITE.png" alt="Coldwell Banker Prime" class="max-h-full max-w-full object-contain brightness-0 invert opacity-90" referrerpolicy="no-referrer">
+                </div>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="https://instagram.com/coldwellbankerprime.pt" target="_blank" rel="noopener noreferrer" class="text-pewter hover:text-camel transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="https://www.linkedin.com/company/coldwellbankerprimebraga" target="_blank" rel="noopener noreferrer" class="text-pewter hover:text-camel transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="https://facebook.com/coldwellbankerprime.pt" target="_blank" rel="noopener noreferrer" class="text-pewter hover:text-camel transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 text-center md:text-left">
+            <p class="font-roboto text-xs text-pewter">
+                &copy; 2025 Coldwell Banker Real Estate LLC. Todos os direitos reservados. Cada escritório é de propriedade e operação independentes. Coldwell Banker e o logotipo Coldwell Banker são marcas de serviço registradas de propriedade da Coldwell Banker Real Estate LLC.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-4', 'shadow-sm');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('py-4', 'shadow-sm');
+                header.classList.add('py-6');
+            }
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Text Reveal
+        const tl = gsap.timeline();
+        tl.to('.text-reveal-inner', {
+            y: '0%',
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: 'power4.out',
+            delay: 0.5
+        });
+
+        // General Scroll Reveals
+        const revealElements = document.querySelectorAll('.gs-reveal');
+        revealElements.forEach((el) => {
+            gsap.fromTo(el, 
+                { y: 40, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        });
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: 'top 85%',
+                onEnter: () => {
+                    gsap.to(counter, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: 'power2.out',
+                        onUpdate: function() {
+                            counter.innerHTML = Math.ceil(this.targets()[0].innerHTML);
+                            if(target === 100000) {
+                                counter.innerHTML = Math.ceil(this.targets()[0].innerHTML).toLocaleString('pt-PT');
+                            }
+                        }
+                    });
+                },
+                once: true
+            });
+        });
+    </script>
+</body>
+</html>
